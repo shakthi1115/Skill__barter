@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Skill Barter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dbeafe;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Your Profile</h2>
+
+    <form onsubmit="saveProfile(event)">
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>About You</label>
+        <textarea placeholder="Write a short introduction"
+        required></textarea>
+
+        <label>Skills You Can Teach</label>
+        <input type="text"
+        placeholder="Example: Python, Java, HTML" required>
+
+        <label>Skills You Want to Learn</label>
+        <input type="text"
+        placeholder="Example: UI/UX, AI, Cloud" required>
+
+        <label>Experience Level</label>
+        <select required>
+            <option value="">Select experience</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <button type="submit">Save Profile</button>
+
+    </form>
+
+</div>
+
+<script>
+function saveProfile(event) {
+    event.preventDefault();
+    alert("Profile form completed successfully!");
+}
+</script>
+
+</body>
+</html>
