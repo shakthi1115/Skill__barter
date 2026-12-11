@@ -27,7 +27,6 @@ header {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    box-shadow: 0 2px 10px #00000010;
 }
 
 .logo {
@@ -44,12 +43,8 @@ nav {
 }
 
 nav a {
-    text-decoration: none;
     color: #334155;
-}
-
-nav a:hover {
-    color: #2563eb;
+    text-decoration: none;
 }
 
 .container {
@@ -84,15 +79,24 @@ nav a:hover {
 }
 
 .profile-box p {
-    margin: 12px 0;
-    color: #475569;
+    margin: 13px 0;
     line-height: 1.6;
     overflow-wrap: anywhere;
+    color: #475569;
+}
+
+.edit-btn, .card a {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-top: 12px;
 }
 
 .section-title {
     margin: 30px 0 20px;
-    font-size: 25px;
 }
 
 .grid {
@@ -116,20 +120,6 @@ nav a:hover {
 .card p {
     color: #64748b;
     line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-.card a {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 11px 18px;
-    text-decoration: none;
-    border-radius: 7px;
-}
-
-.card a:hover {
-    background: #1d4ed8;
 }
 
 footer {
@@ -143,10 +133,6 @@ footer {
 @media(max-width: 600px) {
     header {
         flex-direction: column;
-    }
-
-    .container {
-        margin: 20px auto;
     }
 
     .welcome {
@@ -175,10 +161,11 @@ footer {
 
     <section class="welcome">
         <h1 id="welcomeName">Welcome to Your Dashboard!</h1>
-        <p>Manage your skills and explore new learning opportunities.</p>
+        <p>Manage your skills and discover learning opportunities.</p>
     </section>
 
     <section class="profile-box">
+
         <h2>My Profile Details</h2>
 
         <p><strong>Name:</strong> <span id="userName">Not added</span></p>
@@ -193,18 +180,13 @@ footer {
 
         <p><strong>Experience:</strong> <span id="userExperience">Not added</span></p>
 
-        <a href="profile.html">Edit Profile</a>
+        <a href="profile.html" class="edit-btn">Edit Profile</a>
+
     </section>
 
     <h2 class="section-title">My Account</h2>
 
     <div class="grid">
-
-        <div class="card">
-            <h3>My Profile</h3>
-            <p>Update your personal details and skills.</p>
-            <a href="profile.html">View Profile</a>
-        </div>
 
         <div class="card">
             <h3>Explore Skills</h3>
@@ -226,13 +208,13 @@ footer {
 
         <div class="card">
             <h3>Chat</h3>
-            <p>Open the chat page and send messages.</p>
+            <p>Open the chat demo and send messages.</p>
             <a href="chat.html">Open Chat</a>
         </div>
 
         <div class="card">
             <h3>Manage Requests</h3>
-            <p>View pending requests and try the demo actions.</p>
+            <p>View pending requests and test demo actions.</p>
             <a href="requests.html">Manage Requests</a>
         </div>
 
@@ -245,30 +227,43 @@ footer {
 </footer>
 
 <script>
-const profile = JSON.parse(
-    localStorage.getItem("skillBarterProfile") || "{}"
-);
+const STORAGE_KEY = "skillBarterProfile";
 
-document.getElementById("welcomeName").textContent =
-    profile.name ? "Welcome, " + profile.name + "!" : "Welcome to Your Dashboard!";
+function loadDashboardProfile() {
+    let profile = {};
 
-document.getElementById("userName").textContent =
-    profile.name || "Not added";
+    try {
+        profile = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "{}"
+        );
+    } catch (error) {
+        console.error("Unable to read profile:", error);
+    }
 
-document.getElementById("userEmail").textContent =
-    profile.email || "Not added";
+    document.getElementById("welcomeName").textContent =
+        profile.name ? "Welcome, " + profile.name + "!" :
+        "Welcome to Your Dashboard!";
 
-document.getElementById("userAbout").textContent =
-    profile.about || "Not added";
+    document.getElementById("userName").textContent =
+        profile.name || "Not added";
 
-document.getElementById("userTeach").textContent =
-    profile.teach || "Not added";
+    document.getElementById("userEmail").textContent =
+        profile.email || "Not added";
 
-document.getElementById("userLearn").textContent =
-    profile.learn || "Not added";
+    document.getElementById("userAbout").textContent =
+        profile.about || "Not added";
 
-document.getElementById("userExperience").textContent =
-    profile.experience || "Not added";
+    document.getElementById("userTeach").textContent =
+        profile.teach || "Not added";
+
+    document.getElementById("userLearn").textContent =
+        profile.learn || "Not added";
+
+    document.getElementById("userExperience").textContent =
+        profile.experience || "Not added";
+}
+
+loadDashboardProfile();
 </script>
 
 </body>
