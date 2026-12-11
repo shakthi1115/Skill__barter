@@ -2,142 +2,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Requests</title>
 
-    <title>Manage Requests - Skill Barter</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+    color: #243247;
+}
 
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #172554;
-        }
+nav {
+    background: #123b70;
+    padding: 18px;
+    text-align: center;
+}
 
-        nav {
-            background: white;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
 
-        nav a {
-            text-decoration: none;
-            color: #2563eb;
-            margin: 8px;
-        }
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        .container {
-            max-width: 850px;
-            margin: auto;
-            padding: 30px 20px;
-        }
+.request-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
 
-        h1 {
-            text-align: center;
-        }
+.status {
+    font-weight: bold;
+    color: #d18b00;
+}
 
-        .request-card {
-            background: white;
-            padding: 22px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px #00000010;
-        }
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin: 8px 6px 0 0;
+}
 
-        .request-card h3 {
-            color: #2563eb;
-        }
+.accept {
+    background: #16834a;
+}
 
-        .status {
-            font-weight: bold;
-            margin: 15px 0;
-        }
+.reject {
+    background: #d94343;
+}
 
-        button {
-            padding: 11px 20px;
-            border: none;
-            border-radius: 7px;
-            color: white;
-            cursor: pointer;
-            margin: 5px;
-        }
-
-        .accept {
-            background: #16a34a;
-        }
-
-        .reject {
-            background: #dc2626;
-        }
-
-        .empty {
-            text-align: center;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
-    </style>
+.empty {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
 </head>
 
 <body>
 
 <nav>
-    <h2>Skill Barter</h2>
-
-    <div>
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="skills.html">Explore Skills</a>
-    </div>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Explore Skills</a>
+    <a href="requests.html">Requests</a>
+    <a href="chat.html">Chat</a>
 </nav>
 
 <div class="container">
+    <h1>My Skill Requests</h1>
+    <p>Manage your skill learning requests.</p>
 
-    <h1>Manage Skill Requests</h1>
-
-    <p style="text-align:center">
-        Accept or reject your skill exchange requests.
-    </p>
-
-    <div id="requestContainer"></div>
-
+    <div id="requestList"></div>
 </div>
 
 <script>
-
-function displayRequests() {
-
-    let requests = JSON.parse(
+function loadRequests() {
+    const requests = JSON.parse(
         localStorage.getItem("skillRequests") || "[]"
     );
 
-    let container =
-        document.getElementById("requestContainer");
-
+    const container = document.getElementById("requestList");
     container.innerHTML = "";
 
     if (requests.length === 0) {
         container.innerHTML =
-            '<div class="empty">No skill requests available.</div>';
+            '<div class="empty">No skill requests yet. Explore skills and send a request!</div>';
         return;
     }
 
     requests.forEach((request, index) => {
-
-        let card = document.createElement("div");
+        const card = document.createElement("div");
         card.className = "request-card";
 
-        let heading = document.createElement("h3");
+        const heading = document.createElement("h3");
         heading.textContent = request.skill;
 
-        let status = document.createElement("p");
+        const status = document.createElement("p");
         status.className = "status";
         status.textContent = "Status: " + request.status;
 
@@ -145,8 +123,7 @@ function displayRequests() {
         card.appendChild(status);
 
         if (request.status === "Pending") {
-
-            let accept = document.createElement("button");
+            const accept = document.createElement("button");
             accept.className = "accept";
             accept.textContent = "Accept";
 
@@ -154,7 +131,7 @@ function displayRequests() {
                 updateStatus(index, "Accepted");
             };
 
-            let reject = document.createElement("button");
+            const reject = document.createElement("button");
             reject.className = "reject";
             reject.textContent = "Reject";
 
@@ -171,10 +148,11 @@ function displayRequests() {
 }
 
 function updateStatus(index, newStatus) {
-
-    let requests = JSON.parse(
+    const requests = JSON.parse(
         localStorage.getItem("skillRequests") || "[]"
     );
+
+    if (!requests[index]) return;
 
     requests[index].status = newStatus;
 
@@ -183,11 +161,10 @@ function updateStatus(index, newStatus) {
         JSON.stringify(requests)
     );
 
-    displayRequests();
+    loadRequests();
 }
 
-displayRequests();
-
+loadRequests();
 </script>
 
 </body>
