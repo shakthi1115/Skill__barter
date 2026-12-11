@@ -61,19 +61,33 @@ nav a:hover {
 .welcome {
     background: #2563eb;
     color: white;
-    padding: 40px;
+    padding: 35px;
     border-radius: 15px;
     margin-bottom: 30px;
 }
 
 .welcome h1 {
     margin-bottom: 12px;
-    font-size: 32px;
 }
 
-.welcome p {
-    font-size: 17px;
+.profile-box {
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.profile-box h2 {
+    color: #2563eb;
+    margin-bottom: 18px;
+}
+
+.profile-box p {
+    margin: 12px 0;
+    color: #475569;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .section-title {
@@ -138,10 +152,6 @@ footer {
     .welcome {
         padding: 25px;
     }
-
-    .welcome h1 {
-        font-size: 25px;
-    }
 }
 </style>
 </head>
@@ -164,11 +174,26 @@ footer {
 <div class="container">
 
     <section class="welcome">
-        <h1>Welcome to Your Dashboard!</h1>
-        <p>
-            Manage your skills, discover learning opportunities
-            and connect with the Skill Barter community.
-        </p>
+        <h1 id="welcomeName">Welcome to Your Dashboard!</h1>
+        <p>Manage your skills and explore new learning opportunities.</p>
+    </section>
+
+    <section class="profile-box">
+        <h2>My Profile Details</h2>
+
+        <p><strong>Name:</strong> <span id="userName">Not added</span></p>
+
+        <p><strong>Email:</strong> <span id="userEmail">Not added</span></p>
+
+        <p><strong>About Me:</strong> <span id="userAbout">Not added</span></p>
+
+        <p><strong>Skills I Can Teach:</strong> <span id="userTeach">Not added</span></p>
+
+        <p><strong>Skills I Want to Learn:</strong> <span id="userLearn">Not added</span></p>
+
+        <p><strong>Experience:</strong> <span id="userExperience">Not added</span></p>
+
+        <a href="profile.html">Edit Profile</a>
     </section>
 
     <h2 class="section-title">My Account</h2>
@@ -177,19 +202,19 @@ footer {
 
         <div class="card">
             <h3>My Profile</h3>
-            <p>View and update your personal information and skills.</p>
+            <p>Update your personal details and skills.</p>
             <a href="profile.html">View Profile</a>
         </div>
 
         <div class="card">
             <h3>Explore Skills</h3>
-            <p>Discover new skills and find learning opportunities.</p>
+            <p>Discover new skills and learning opportunities.</p>
             <a href="skills.html">Explore Now</a>
         </div>
 
         <div class="card">
             <h3>My Requests</h3>
-            <p>View and manage your skill exchange requests.</p>
+            <p>View your skill exchange requests.</p>
             <a href="requests.html">View Requests</a>
         </div>
 
@@ -207,7 +232,7 @@ footer {
 
         <div class="card">
             <h3>Manage Requests</h3>
-            <p>View pending requests and try the accept or reject demo.</p>
+            <p>View pending requests and try the demo actions.</p>
             <a href="requests.html">Manage Requests</a>
         </div>
 
@@ -218,6 +243,33 @@ footer {
 <footer>
     <p>© 2026 Skill Barter. Exchange Skills, Grow Together.</p>
 </footer>
+
+<script>
+const profile = JSON.parse(
+    localStorage.getItem("skillBarterProfile") || "{}"
+);
+
+document.getElementById("welcomeName").textContent =
+    profile.name ? "Welcome, " + profile.name + "!" : "Welcome to Your Dashboard!";
+
+document.getElementById("userName").textContent =
+    profile.name || "Not added";
+
+document.getElementById("userEmail").textContent =
+    profile.email || "Not added";
+
+document.getElementById("userAbout").textContent =
+    profile.about || "Not added";
+
+document.getElementById("userTeach").textContent =
+    profile.teach || "Not added";
+
+document.getElementById("userLearn").textContent =
+    profile.learn || "Not added";
+
+document.getElementById("userExperience").textContent =
+    profile.experience || "Not added";
+</script>
 
 </body>
 </html>
