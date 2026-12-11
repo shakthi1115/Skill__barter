@@ -2,100 +2,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - Skill Barter</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Skill Barter</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #dbeafe;
-            margin: 0;
-            padding: 25px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        .container {
-            background: white;
-            max-width: 450px;
-            margin: auto;
-            padding: 25px;
-            border-radius: 15px;
-        }
+body {
+    background: #f1f5ff;
+    color: #172554;
+}
 
-        h2 {
-            text-align: center;
-            color: #172554;
-        }
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
+.logo {
+    color: #2563eb;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            margin-top: 7px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-        }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 7px;
-        }
-    </style>
+nav a {
+    color: #334155;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    color: green;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<header>
+    <a href="index.html" class="logo">Skill Barter</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="skills.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="chat.html">Chat</a>
+    </nav>
+</header>
+
 <div class="container">
 
-    <h2>Create Your Profile</h2>
+    <h1>My Profile</h1>
+    <p class="subtitle">Create your skill-sharing profile</p>
 
-    <form onsubmit="saveProfile(event)">
+    <form id="profileForm">
 
         <label>Full Name</label>
-        <input type="text" placeholder="Enter your name" required>
+        <input type="text" id="name" required placeholder="Enter your name">
 
-        <label>About You</label>
-        <textarea placeholder="Write a short introduction"
-        required></textarea>
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email">
 
-        <label>Skills You Can Teach</label>
-        <input type="text"
-        placeholder="Example: Python, Java, HTML" required>
+        <label>About Me</label>
+        <textarea id="about" placeholder="Tell us about yourself"></textarea>
 
-        <label>Skills You Want to Learn</label>
-        <input type="text"
-        placeholder="Example: UI/UX, AI, Cloud" required>
+        <label>Skills I Can Teach</label>
+        <input type="text" id="teach" placeholder="Example: Python, Java">
 
-        <label>Experience Level</label>
-        <select required>
-            <option value="">Select experience</option>
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-        </select>
+        <label>Skills I Want to Learn</label>
+        <input type="text" id="learn" placeholder="Example: Web Development">
+
+        <label>Experience</label>
+        <textarea id="experience" placeholder="Describe your experience"></textarea>
 
         <button type="submit">Save Profile</button>
 
     </form>
 
+    <p id="message"></p>
+
 </div>
 
+<footer>
+    © 2026 Skill Barter
+</footer>
+
 <script>
-function saveProfile(event) {
-    event.preventDefault();
-    alert("Profile form completed successfully!");
+const STORAGE_KEY = "skillBarterProfile";
+
+const fields = [
+    "name",
+    "email",
+    "about",
+    "teach",
+    "learn",
+    "experience"
+];
+
+// Load previously saved profile
+try {
+    const savedProfile = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+    );
+
+    fields.forEach(function(field) {
+        document.getElementById(field).value =
+            savedProfile[field] || "";
+    });
+} catch (error) {
+    console.error("Unable to load profile:", error);
 }
+
+// Save profile
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const profile = {};
+
+    fields.forEach(function(field) {
+        profile[field] = document.getElementById(field).value.trim();
+    });
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+
+        document.getElementById("message").textContent =
+            "Profile saved successfully!";
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Unable to save profile. Please try again.";
+    }
+});
 </script>
 
 </body>
