@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Skill Barter - Exchange Skills</title>
+    <title>Skill Barter - Exchange Skills, Grow Together</title>
 
     <style>
         * {
@@ -16,36 +16,41 @@
         }
 
         body {
-            background: #f4f7fc;
+            background: #f5f8ff;
             color: #172554;
         }
 
         /* Navigation */
-        nav {
+        header {
             background: white;
-            padding: 25px 8%;
+            padding: 20px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
         }
 
         .logo {
-            font-size: 30px;
+            font-size: 32px;
             font-weight: bold;
-            color: #172554;
+            color: #2563eb;
+            text-decoration: none;
         }
 
-        .logo span {
-            color: #2563eb;
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
         }
 
         nav a {
-            text-decoration: none;
             color: #334155;
-            margin-left: 25px;
+            text-decoration: none;
             font-size: 18px;
+            transition: 0.3s;
         }
 
         nav a:hover {
@@ -54,20 +59,21 @@
 
         /* Hero Section */
         .hero {
-            background: #dbeafe;
             min-height: 650px;
+            background: #dbeafe;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 50px 20px;
+            padding: 80px 20px;
         }
 
         .hero h1 {
-            font-size: 60px;
-            line-height: 1.3;
+            font-size: clamp(40px, 7vw, 78px);
+            line-height: 1.25;
             margin-bottom: 35px;
+            color: #172554;
         }
 
         .hero h1 span {
@@ -75,20 +81,21 @@
         }
 
         .hero p {
-            font-size: 22px;
-            line-height: 1.8;
-            max-width: 700px;
-            margin-bottom: 35px;
+            font-size: 24px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin-bottom: 40px;
+            color: #1e293b;
         }
 
         .btn {
             display: inline-block;
             background: #2563eb;
             color: white;
-            padding: 18px 40px;
+            padding: 20px 55px;
+            border-radius: 15px;
             text-decoration: none;
-            border-radius: 12px;
-            font-size: 19px;
+            font-size: 22px;
             transition: 0.3s;
         }
 
@@ -97,43 +104,40 @@
             transform: translateY(-3px);
         }
 
-        /* How It Works */
-        .works {
-            padding: 90px 20px;
+        /* Features */
+        .features {
+            padding: 70px 8%;
             text-align: center;
         }
 
-        .works h2 {
-            font-size: 38px;
-            margin-bottom: 50px;
+        .features h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #172554;
         }
 
-        .cards {
+        .feature-container {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
-            max-width: 1100px;
-            margin: auto;
         }
 
-        .card {
+        .feature-card {
             background: white;
-            padding: 45px 25px;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px
-                rgba(0, 0, 0, 0.07);
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
         }
 
-        .card h3 {
-            font-size: 25px;
-            margin-bottom: 20px;
+        .feature-card h3 {
+            color: #2563eb;
+            font-size: 23px;
+            margin-bottom: 15px;
         }
 
-        .card p {
-            font-size: 18px;
-            line-height: 1.6;
+        .feature-card p {
             color: #475569;
+            line-height: 1.6;
         }
 
         /* Footer */
@@ -142,30 +146,39 @@
             color: white;
             text-align: center;
             padding: 25px;
+            margin-top: 30px;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
+        /* Mobile Design */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+            }
+
             nav {
                 justify-content: center;
-                text-align: center;
+                gap: 15px;
             }
 
             nav a {
-                margin: 8px;
-                font-size: 16px;
+                font-size: 15px;
             }
 
-            .hero h1 {
-                font-size: 40px;
+            .hero {
+                min-height: 550px;
             }
 
             .hero p {
                 font-size: 18px;
             }
 
-            .works h2 {
-                font-size: 30px;
+            .btn {
+                font-size: 18px;
+                padding: 16px 35px;
+            }
+
+            .features h2 {
+                font-size: 28px;
             }
         }
     </style>
@@ -173,23 +186,22 @@
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">
-            Skill<span>Barter</span>
-        </div>
+    <!-- Navigation Bar -->
+    <header>
+        <a href="index.html" class="logo">Skill Barter</a>
 
-        <div>
+        <nav>
             <a href="index.html">Home</a>
             <a href="skills.html">Explore</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="chat.html">Chat</a>
             <a href="login.html">Login</a>
             <a href="register.html">Register</a>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
+    <!-- Home Section -->
     <section class="hero">
-
         <h1>
             Exchange Skills,<br>
             <span>Grow Together.</span>
@@ -200,61 +212,54 @@
             Connect with people worldwide.
         </p>
 
-        <a href="skills.html" class="btn">
-            Explore Skills
-        </a>
-
+        <a href="skills.html" class="btn">Explore Skills</a>
     </section>
 
-    <!-- How It Works -->
-    <section class="works">
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Skill Barter?</h2>
 
-        <h2>How Skill Barter Works</h2>
+        <div class="feature-container">
 
-        <div class="cards">
-
-            <div class="card">
+            <div class="feature-card">
                 <h3>Share Skills</h3>
                 <p>
-                    Teach others what you are
-                    good at.
+                    Teach others the skills and knowledge
+                    you already have.
                 </p>
             </div>
 
-            <div class="card">
-                <h3>Find Skills</h3>
+            <div class="feature-card">
+                <h3>Learn Skills</h3>
                 <p>
-                    Discover new skills from
-                    other people.
+                    Discover new skills and improve
+                    your knowledge.
                 </p>
             </div>
 
-            <div class="card">
-                <h3>Exchange Skills</h3>
+            <div class="feature-card">
+                <h3>Find Matches</h3>
                 <p>
-                    Connect with people and
-                    exchange knowledge.
+                    Discover people who can exchange
+                    skills with you.
                 </p>
             </div>
 
-            <div class="card">
-                <h3>Grow Together</h3>
+            <div class="feature-card">
+                <h3>Connect & Chat</h3>
                 <p>
-                    Improve your knowledge
-                    through collaboration.
+                    Connect with other learners and
+                    communicate through chat.
                 </p>
             </div>
 
         </div>
-
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Skill Barter. All Rights Reserved.</p>
-        <p>Share Skills. Learn Together.</p>
+        <p>© 2026 Skill Barter. Exchange Skills, Grow Together.</p>
     </footer>
 
 </body>
 </html>
-
