@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Skill Barter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dbeafe;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Skill Exchange</h2>
+
+    <form onsubmit="addSkill(event)">
+
+        <label>Choose Action</label>
+        <select id="action" required>
+            <option value="">Select</option>
+            <option value="Offer">I can Teach</option>
+            <option value="Request">I want to Learn</option>
+        </select>
+
+        <label>Skill Name</label>
+        <input type="text" id="skill"
+        placeholder="Example: Python, Java, UI/UX" required>
+
+        <label>Category</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Programming</option>
+            <option>Design</option>
+            <option>Business</option>
+            <option>Communication</option>
+            <option>Marketing</option>
+            <option>Other</option>
+        </select>
+
+        <label>Experience Level</label>
+        <select id="level" required>
+            <option value="">Select Level</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="description"
+        placeholder="Describe your skill..." required></textarea>
+
+        <button type="submit">Submit Skill</button>
+
+    </form>
+
+    <div class="back">
+        <a href="profile.html">Back to Profile</a>
+    </div>
+
+</div>
+
+<script>
+function addSkill(event) {
+    event.preventDefault();
+
+    const action = document.getElementById("action").value;
+    const skill = document.getElementById("skill").value;
+
+    alert(action + " skill submitted: " + skill);
+}
+</script>
+
+</body>
+</html>
