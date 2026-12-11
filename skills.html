@@ -4,204 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Profile - Skill Barter</title>
+<title>Explore Skills - Skill Barter</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f1f5ff;
-    color: #172554;
-}
-
-header {
-    background: white;
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    color: #2563eb;
-    font-size: 27px;
-    font-weight: bold;
-    text-decoration: none;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+    color: #243247;
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
+    background: #123b70;
+    padding: 18px;
+    text-align: center;
 }
 
 nav a {
+    color: white;
     text-decoration: none;
-    color: #334155;
-}
-
-.container {
-    max-width: 750px;
-    margin: 40px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px #00000010;
-}
-
-h1 {
-    text-align: center;
-    color: #2563eb;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 30px;
-}
-
-label {
-    display: block;
-    margin: 18px 0 8px;
+    margin: 10px;
     font-weight: bold;
 }
 
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 16px;
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
 }
 
-textarea {
-    min-height: 90px;
-    resize: vertical;
+h1, h2 {
+    color: #123b70;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: #dcecff;
+    color: #123b70;
+    padding: 10px 15px;
+    border-radius: 20px;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
 }
 
 button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 15px;
-    background: #2563eb;
+    background: #1769aa;
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 17px;
+    padding: 11px 18px;
+    border-radius: 7px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: #0d477c;
 }
 
 #message {
-    text-align: center;
-    margin-top: 15px;
     color: green;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
-}
-
-@media(max-width: 600px) {
-    header {
-        flex-direction: column;
-    }
-
-    .container {
-        margin: 20px 12px;
-        padding: 22px;
-    }
+    font-weight: bold;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <a href="index.html" class="logo">Skill Barter</a>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="skills.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="chat.html">Chat</a>
-    </nav>
-</header>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Explore Skills</a>
+    <a href="requests.html">Requests</a>
+    <a href="chat.html">Chat</a>
+</nav>
 
 <div class="container">
 
-    <h1>My Profile</h1>
-    <p class="subtitle">Create your skill-sharing profile</p>
+    <h1>Explore Skills</h1>
+    <p>Learn something new and share what you know!</p>
 
-    <form id="profileForm">
+    <div class="section">
+        <h2>My Teaching Skills</h2>
+        <div id="teachSkills" class="tags"></div>
+    </div>
 
-        <label>Full Name</label>
-        <input type="text" id="name" placeholder="Enter your name" required>
+    <div class="section">
+        <h2>Skills I Want to Learn</h2>
+        <div id="learnSkills" class="tags"></div>
+    </div>
 
-        <label>Email Address</label>
-        <input type="email" id="email" placeholder="Enter your email">
-
-        <label>About Me</label>
-        <textarea id="about" placeholder="Tell us about yourself"></textarea>
-
-        <label>Skills I Can Teach</label>
-        <input type="text" id="teach" placeholder="Example: Python, Java">
-
-        <label>Skills I Want to Learn</label>
-        <input type="text" id="learn" placeholder="Example: Web Development">
-
-        <label>Experience</label>
-        <textarea id="experience" placeholder="Describe your experience"></textarea>
-
-        <button type="submit">Save Profile</button>
-
-    </form>
-
-    <p id="message"></p>
+    <div class="section">
+        <h2>Available Skills</h2>
+        <p id="message"></p>
+        <div class="skills" id="skillsList"></div>
+    </div>
 
 </div>
 
-<footer>
-    © 2026 Skill Barter
-</footer>
-
 <script>
-const fields = ["name", "email", "about", "teach", "learn", "experience"];
-
-const savedProfile = JSON.parse(
+const profile = JSON.parse(
     localStorage.getItem("skillBarterProfile") || "{}"
 );
 
-fields.forEach(function(field) {
-    document.getElementById(field).value = savedProfile[field] || "";
-});
+function splitSkills(value) {
+    return (value || "")
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(skill => skill.length > 0);
+}
 
-document.getElementById("profileForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+function showTags(elementId, skills, emptyMessage) {
+    const container = document.getElementById(elementId);
 
-    let profile = {};
+    if (skills.length === 0) {
+        container.textContent = emptyMessage;
+        return;
+    }
 
-    fields.forEach(function(field) {
-        profile[field] = document.getElementById(field).value.trim();
+    container.innerHTML = "";
+
+    skills.forEach(skill => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = skill;
+        container.appendChild(tag);
     });
+}
 
-    localStorage.setItem("skillBarterProfile", JSON.stringify(profile));
+const teach = splitSkills(profile.teach);
+const learn = splitSkills(profile.learn);
 
-    document.getElementById("message").textContent =
-        "Profile saved successfully!";
+showTags("teachSkills", teach, "No teaching skills added yet.");
+showTags("learnSkills", learn, "No learning skills added yet.");
+
+const availableSkills = [
+    "Python",
+    "Java",
+    "Web Development",
+    "Data Analytics",
+    "Graphic Designing",
+    "UI/UX Design",
+    "SQL",
+    "Machine Learning"
+];
+
+const skillsList = document.getElementById("skillsList");
+const message = document.getElementById("message");
+
+availableSkills.forEach(skill => {
+    const card = document.createElement("div");
+    card.className = "skill-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = skill;
+
+    const description = document.createElement("p");
+    description.textContent = "Explore and request to learn this skill.";
+
+    const button = document.createElement("button");
+    button.textContent = "Request Skill";
+
+    button.onclick = function() {
+        let requests = JSON.parse(
+            localStorage.getItem("skillRequests") || "[]"
+        );
+
+        const alreadyRequested = requests.some(
+            request => request.skill === skill
+        );
+
+        if (alreadyRequested) {
+            message.textContent = skill + " request already exists!";
+            return;
+        }
+
+        requests.push({
+            skill: skill,
+            status: "Pending"
+        });
+
+        localStorage.setItem(
+            "skillRequests",
+            JSON.stringify(requests)
+        );
+
+        message.textContent =
+            skill + " request sent successfully!";
+    };
+
+    card.appendChild(heading);
+    card.appendChild(description);
+    card.appendChild(button);
+
+    skillsList.appendChild(card);
 });
 </script>
 
