@@ -4,122 +4,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skills - Skill Barter</title>
+
+    <title>Explore Skills - Skill Barter</title>
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
-            background: #dbeafe;
+        }
+
+        body {
             margin: 0;
-            padding: 25px;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        nav {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2563eb;
+            margin: 8px;
         }
 
         .container {
-            background: white;
-            max-width: 450px;
+            max-width: 1000px;
             margin: auto;
-            padding: 25px;
-            border-radius: 15px;
+            padding: 30px 20px;
         }
 
-        h2 {
+        h1 {
             text-align: center;
             color: #172554;
         }
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
+        .subtitle {
+            text-align: center;
+            color: #64748b;
         }
 
-        input, select, textarea {
+        input {
             width: 100%;
-            padding: 12px;
-            margin-top: 7px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 7px;
+            padding: 15px;
+            margin: 25px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #00000010;
+        }
+
+        .card h2 {
+            color: #2563eb;
+        }
+
+        .card p {
+            color: #475569;
         }
 
         button {
             width: 100%;
             padding: 13px;
-            margin-top: 22px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
         }
 
-        .back {
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #16a34a;
+        }
+
+        #message {
             text-align: center;
-            margin-top: 20px;
+            color: #15803d;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .requests {
+            margin-top: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
         }
     </style>
 </head>
 
 <body>
 
+<nav>
+    <h2>Skill Barter</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</nav>
+
 <div class="container">
 
-    <h2>Skill Exchange</h2>
+    <h1>Explore Skills</h1>
 
-    <form onsubmit="addSkill(event)">
+    <p class="subtitle">
+        Discover skills and connect with learners.
+    </p>
 
-        <label>Choose Action</label>
-        <select id="action" required>
-            <option value="">Select</option>
-            <option value="Offer">I can Teach</option>
-            <option value="Request">I want to Learn</option>
-        </select>
+    <input
+        type="text"
+        id="search"
+        placeholder="Search for a skill..."
+        oninput="searchSkills()"
+    >
 
-        <label>Skill Name</label>
-        <input type="text" id="skill"
-        placeholder="Example: Python, Java, UI/UX" required>
+    <div class="skills" id="skillList">
 
-        <label>Category</label>
-        <select id="category" required>
-            <option value="">Select Category</option>
-            <option>Programming</option>
-            <option>Design</option>
-            <option>Business</option>
-            <option>Communication</option>
-            <option>Marketing</option>
-            <option>Other</option>
-        </select>
+        <div class="card">
+            <h2>Python Programming</h2>
+            <p>Teacher: Student 1</p>
+            <p>Category: Programming</p>
+            <button onclick="sendRequest('Python Programming', this)">
+                Request Skill
+            </button>
+        </div>
 
-        <label>Experience Level</label>
-        <select id="level" required>
-            <option value="">Select Level</option>
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-        </select>
+        <div class="card">
+            <h2>Web Development</h2>
+            <p>Teacher: Student 2</p>
+            <p>Category: Technology</p>
+            <button onclick="sendRequest('Web Development', this)">
+                Request Skill
+            </button>
+        </div>
 
-        <label>Description</label>
-        <textarea id="description"
-        placeholder="Describe your skill..." required></textarea>
+        <div class="card">
+            <h2>Java Programming</h2>
+            <p>Teacher: Student 3</p>
+            <p>Category: Programming</p>
+            <button onclick="sendRequest('Java Programming', this)">
+                Request Skill
+            </button>
+        </div>
 
-        <button type="submit">Submit Skill</button>
+        <div class="card">
+            <h2>Graphic Designing</h2>
+            <p>Teacher: Student 4</p>
+            <p>Category: Design</p>
+            <button onclick="sendRequest('Graphic Designing', this)">
+                Request Skill
+            </button>
+        </div>
 
-    </form>
+        <div class="card">
+            <h2>Data Analytics</h2>
+            <p>Teacher: Student 5</p>
+            <p>Category: Analytics</p>
+            <button onclick="sendRequest('Data Analytics', this)">
+                Request Skill
+            </button>
+        </div>
 
-    <div class="back">
-        <a href="profile.html">Back to Profile</a>
+        <div class="card">
+            <h2>UI/UX Design</h2>
+            <p>Teacher: Student 6</p>
+            <p>Category: Design</p>
+            <button onclick="sendRequest('UI/UX Design', this)">
+                Request Skill
+            </button>
+        </div>
+
+    </div>
+
+    <p id="message"></p>
+
+    <div class="requests">
+        <h2>My Skill Requests</h2>
+        <div id="requestList">
+            No requests yet.
+        </div>
     </div>
 
 </div>
 
 <script>
-function addSkill(event) {
-    event.preventDefault();
 
-    const action = document.getElementById("action").value;
-    const skill = document.getElementById("skill").value;
+function searchSkills() {
+    let value = document.getElementById("search")
+        .value.toLowerCase();
 
-    alert(action + " skill submitted: " + skill);
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        card.style.display =
+            card.innerText.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
 }
+
+function sendRequest(skill, button) {
+
+    let requests = JSON.parse(
+        localStorage.getItem("skillRequests") || "[]"
+    );
+
+    if (requests.some(request => request.skill === skill)) {
+        document.getElementById("message").innerText =
+            "You have already requested this skill!";
+        return;
+    }
+
+    requests.push({
+        skill: skill,
+        status: "Pending"
+    });
+
+    localStorage.setItem(
+        "skillRequests",
+        JSON.stringify(requests)
+    );
+
+    button.innerText = "Requested";
+    button.disabled = true;
+
+    document.getElementById("message").innerText =
+        "Skill request sent successfully!";
+
+    showRequests();
+}
+
+function showRequests() {
+
+    let requests = JSON.parse(
+        localStorage.getItem("skillRequests") || "[]"
+    );
+
+    let list = document.getElementById("requestList");
+
+    if (requests.length === 0) {
+        list.innerHTML = "No requests yet.";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    requests.forEach(request => {
+        let item = document.createElement("p");
+
+        item.textContent =
+            request.skill + " - " + request.status;
+
+        list.appendChild(item);
+    });
+}
+
+function restoreButtons() {
+
+    let requests = JSON.parse(
+        localStorage.getItem("skillRequests") || "[]"
+    );
+
+    document.querySelectorAll(".card button").forEach(button => {
+
+        let skill = button.parentElement
+            .querySelector("h2").innerText;
+
+        if (requests.some(request => request.skill === skill)) {
+            button.innerText = "Requested";
+            button.disabled = true;
+        }
+    });
+}
+
+restoreButtons();
+showRequests();
+
 </script>
 
 </body>
