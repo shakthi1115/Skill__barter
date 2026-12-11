@@ -2,302 +2,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Matching - Skill Barter</title>
 
-    <title>AI Skill Matching - Skill Barter</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+    color: #243247;
+}
 
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #172554;
-        }
+nav {
+    background: #123b70;
+    padding: 18px;
+    text-align: center;
+}
 
-        nav {
-            background: white;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
 
-        nav a {
-            text-decoration: none;
-            color: #2563eb;
-            margin: 8px;
-        }
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        .container {
-            max-width: 950px;
-            margin: auto;
-            padding: 30px 20px;
-        }
+.card {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
 
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+.match {
+    border-left: 5px solid #16834a;
+}
 
-        .header h1 {
-            color: #2563eb;
-            font-size: 35px;
-        }
+button {
+    background: #1769aa;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
 
-        .search-box {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-        }
+.tag {
+    display: inline-block;
+    background: #dcecff;
+    color: #123b70;
+    padding: 7px 12px;
+    margin: 4px;
+    border-radius: 18px;
+}
 
-        select {
-            width: 100%;
-            padding: 15px;
-            margin: 15px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .result-card {
-            background: white;
-            padding: 22px;
-            margin: 18px 0;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px #00000010;
-        }
-
-        .result-card h3 {
-            color: #2563eb;
-        }
-
-        .match-score {
-            color: #15803d;
-            font-weight: bold;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 25px;
-            background: white;
-            border-radius: 12px;
-        }
-
-        #results {
-            margin-top: 25px;
-        }
-    </style>
+.muted {
+    color: #68778b;
+}
+</style>
 </head>
 
 <body>
 
 <nav>
-    <h2>Skill Barter</h2>
-
-    <div>
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="skills.html">Explore</a>
-        <a href="profile.html">Profile</a>
-    </div>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Explore Skills</a>
+    <a href="matching.html">Matching</a>
+    <a href="requests.html">Requests</a>
+    <a href="chat.html">Chat</a>
 </nav>
 
 <div class="container">
 
-    <div class="header">
-        <h1>🤖 AI Skill Matching</h1>
-        <p>Find the right people to learn from!</p>
+    <h1>Skill Matching</h1>
+    <p>Find learning opportunities based on your profile.</p>
+
+    <div class="card">
+        <h2>Your Learning Interests</h2>
+        <div id="mySkills"></div>
+        <button onclick="findMatches()">Find My Matches</button>
     </div>
 
-    <div class="search-box">
-
-        <h2>Find Your Skill Partner</h2>
-
-        <label>Select the skill you want to learn:</label>
-
-        <select id="learnSkill">
-            <option value="">Choose a skill</option>
-            <option value="Python">Python</option>
-            <option value="Java">Java</option>
-            <option value="Web Development">Web Development</option>
-            <option value="Graphic Designing">Graphic Designing</option>
-            <option value="Data Analytics">Data Analytics</option>
-            <option value="UI/UX Design">UI/UX Design</option>
-        </select>
-
-        <label>Select your current skill level:</label>
-
-        <select id="level">
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-        </select>
-
-        <button onclick="findMatches()">
-            Find My Skill Matches
-        </button>
-
-    </div>
-
-    <h2>Recommended Skill Partners</h2>
-
-    <div id="results">
-        <div class="empty">
-            Select a skill to discover matching partners.
-        </div>
-    </div>
+    <h2>Recommended Matches</h2>
+    <div id="results"></div>
 
 </div>
 
 <script>
+const profile = JSON.parse(
+    localStorage.getItem("skillBarterProfile") || "{}"
+);
+
+function splitSkills(value) {
+    return (value || "")
+        .split(",")
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean);
+}
+
+const myLearn = splitSkills(profile.learn);
+const myTeach = splitSkills(profile.teach);
 
 const mentors = [
     {
-        name: "Arun",
-        skill: "Python",
-        level: "Advanced",
-        experience: "3 Years"
+        name: "Alex",
+        teaches: ["python", "java", "sql"],
+        learns: ["web development", "ui/ux design"]
     },
     {
         name: "Priya",
-        skill: "Java",
-        level: "Advanced",
-        experience: "2 Years"
+        teaches: ["web development", "html", "css"],
+        learns: ["python", "data analytics"]
     },
     {
         name: "Rahul",
-        skill: "Web Development",
-        level: "Intermediate",
-        experience: "2 Years"
+        teaches: ["data analytics", "sql"],
+        learns: ["java", "graphic designing"]
     },
     {
         name: "Meena",
-        skill: "Graphic Designing",
-        level: "Advanced",
-        experience: "3 Years"
-    },
-    {
-        name: "Kavin",
-        skill: "Data Analytics",
-        level: "Intermediate",
-        experience: "1 Year"
-    },
-    {
-        name: "Divya",
-        skill: "UI/UX Design",
-        level: "Advanced",
-        experience: "2 Years"
+        teaches: ["ui/ux design", "graphic designing"],
+        learns: ["web development", "python"]
     }
 ];
 
-function findMatches() {
+function showMySkills() {
+    const area = document.getElementById("mySkills");
 
-    const skill =
-        document.getElementById("learnSkill").value;
-
-    const level =
-        document.getElementById("level").value;
-
-    const results =
-        document.getElementById("results");
-
-    if (skill === "") {
-        results.innerHTML =
-            '<div class="empty">Please select a skill first!</div>';
+    if (myLearn.length === 0) {
+        area.textContent =
+            "Add learning skills in your Profile first.";
         return;
     }
 
-    const matches = mentors.filter(
-        mentor => mentor.skill === skill
-    );
-
-    if (matches.length === 0) {
-        results.innerHTML =
-            '<div class="empty">No matching partners found.</div>';
-        return;
-    }
-
-    results.innerHTML = "";
-
-    matches.forEach(mentor => {
-
-        let score = 90;
-
-        if (level === "Beginner" &&
-            mentor.level === "Advanced") {
-            score = 95;
-        }
-
-        if (level === "Intermediate" &&
-            mentor.level === "Intermediate") {
-            score = 98;
-        }
-
-        if (level === "Advanced" &&
-            mentor.level === "Advanced") {
-            score = 98;
-        }
-
-        const card = document.createElement("div");
-
-        card.className = "result-card";
-
-        const name = document.createElement("h3");
-        name.textContent = mentor.name;
-
-        const skillText = document.createElement("p");
-        skillText.textContent =
-            "Skill: " + mentor.skill;
-
-        const levelText = document.createElement("p");
-        levelText.textContent =
-            "Experience Level: " + mentor.level;
-
-        const experience = document.createElement("p");
-        experience.textContent =
-            "Experience: " + mentor.experience;
-
-        const scoreText = document.createElement("p");
-        scoreText.className = "match-score";
-        scoreText.textContent =
-            "Match Score: " + score + "%";
-
-        card.appendChild(name);
-        card.appendChild(skillText);
-        card.appendChild(levelText);
-        card.appendChild(experience);
-        card.appendChild(scoreText);
-
-        results.appendChild(card);
+    myLearn.forEach(skill => {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = skill;
+        area.appendChild(span);
     });
-
 }
 
+function findMatches() {
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    if (myLearn.length === 0) {
+        results.textContent =
+            "Please add skills in your Profile first.";
+        return;
+    }
+
+    let found = 0;
+
+    mentors.forEach(mentor => {
+        const common = myLearn.filter(skill =>
+            mentor.teaches.includes(skill)
+        );
+
+        if (common.length > 0) {
+            found++;
+
+            const card = document.createElement("div");
+            card.className = "card match";
+
+            const heading = document.createElement("h3");
+            heading.textContent = mentor.name;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Can teach: " + common.join(", ");
+
+            const learning = document.createElement("p");
+            learning.textContent =
+                "Wants to learn: " + mentor.learns.join(", ");
+
+            const button = document.createElement("button");
+            button.textContent = "Connect";
+
+            button.onclick = function() {
+                let requests = JSON.parse(
+                    localStorage.getItem("skillRequests") || "[]"
+                );
+
+                common.forEach(skill => {
+                    if (!requests.some(r =>
+                        r.skill.toLowerCase() === skill
+                    )) {
+                        requests.push({
+                            skill: skill,
+                            status: "Pending"
+                        });
+                    }
+                });
+
+                localStorage.setItem(
+                    "skillRequests",
+                    JSON.stringify(requests)
+                );
+
+                alert("Connection request saved in your demo!");
+            };
+
+            card.appendChild(heading);
+            card.appendChild(details);
+            card.appendChild(learning);
+            card.appendChild(button);
+
+            results.appendChild(card);
+        }
+    });
+
+    if (found === 0) {
+        results.textContent =
+            "No matching skills found. Update your Profile and try again.";
+    }
+}
+
+showMySkills();
 </script>
 
 </body>
 </html>
-
-
