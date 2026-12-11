@@ -2,111 +2,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Skill Matching</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-    font-family: Arial, sans-serif;
-    background: #eff6ff;
-    padding: 20px;
-}
+    <title>AI Skill Matching - Skill Barter</title>
 
-.container {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-h2 {
-    text-align: center;
-    color: #172554;
-}
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #172554;
+        }
 
-input, select, button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 15px;
-    box-sizing: border-box;
-    border-radius: 7px;
-}
+        nav {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
-input, select {
-    border: 1px solid #ccc;
-}
+        nav a {
+            text-decoration: none;
+            color: #2563eb;
+            margin: 8px;
+        }
 
-button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 30px 20px;
+        }
 
-.result {
-    margin-top: 20px;
-    padding: 15px;
-    background: #dbeafe;
-    border-radius: 10px;
-    display: none;
-}
-</style>
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2563eb;
+            font-size: 35px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000010;
+        }
+
+        .result-card h3 {
+            color: #2563eb;
+        }
+
+        .match-score {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        #results {
+            margin-top: 25px;
+        }
+    </style>
 </head>
 
 <body>
 
+<nav>
+    <h2>Skill Barter</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="skills.html">Explore</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</nav>
+
 <div class="container">
 
-<h2>AI Skill Matching</h2>
+    <div class="header">
+        <h1>🤖 AI Skill Matching</h1>
+        <p>Find the right people to learn from!</p>
+    </div>
 
-<p>Find people with complementary skills.</p>
+    <div class="search-box">
 
-<label>Your Teaching Skill</label>
-<input id="teach" placeholder="Example: Python">
+        <h2>Find Your Skill Partner</h2>
 
-<label>Skill You Want to Learn</label>
-<input id="learn" placeholder="Example: UI/UX">
+        <label>Select the skill you want to learn:</label>
 
-<label>Your Experience</label>
-<select id="level">
-<option value="">Select level</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <select id="learnSkill">
+            <option value="">Choose a skill</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Graphic Designing">Graphic Designing</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+        </select>
 
-<button onclick="findMatch()">Find Matches</button>
+        <label>Select your current skill level:</label>
 
-<div class="result" id="result"></div>
+        <select id="level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <button onclick="findMatches()">
+            Find My Skill Matches
+        </button>
+
+    </div>
+
+    <h2>Recommended Skill Partners</h2>
+
+    <div id="results">
+        <div class="empty">
+            Select a skill to discover matching partners.
+        </div>
+    </div>
 
 </div>
 
 <script>
-function findMatch() {
 
-    let teach = document.getElementById("teach").value.trim();
-    let learn = document.getElementById("learn").value.trim();
-    let level = document.getElementById("level").value;
+const mentors = [
+    {
+        name: "Arun",
+        skill: "Python",
+        level: "Advanced",
+        experience: "3 Years"
+    },
+    {
+        name: "Priya",
+        skill: "Java",
+        level: "Advanced",
+        experience: "2 Years"
+    },
+    {
+        name: "Rahul",
+        skill: "Web Development",
+        level: "Intermediate",
+        experience: "2 Years"
+    },
+    {
+        name: "Meena",
+        skill: "Graphic Designing",
+        level: "Advanced",
+        experience: "3 Years"
+    },
+    {
+        name: "Kavin",
+        skill: "Data Analytics",
+        level: "Intermediate",
+        experience: "1 Year"
+    },
+    {
+        name: "Divya",
+        skill: "UI/UX Design",
+        level: "Advanced",
+        experience: "2 Years"
+    }
+];
 
-    if (!teach || !learn || !level) {
-        alert("Please complete all fields.");
+function findMatches() {
+
+    const skill =
+        document.getElementById("learnSkill").value;
+
+    const level =
+        document.getElementById("level").value;
+
+    const results =
+        document.getElementById("results");
+
+    if (skill === "") {
+        results.innerHTML =
+            '<div class="empty">Please select a skill first!</div>';
         return;
     }
 
-    let result = document.getElementById("result");
+    const matches = mentors.filter(
+        mentor => mentor.skill === skill
+    );
 
-    result.style.display = "block";
+    if (matches.length === 0) {
+        results.innerHTML =
+            '<div class="empty">No matching partners found.</div>';
+        return;
+    }
 
-    result.innerHTML =
-        "<h3>Matching Profile Created!</h3>" +
-        "<p>Teaching Skill: " + teach + "</p>" +
-        "<p>Learning Interest: " + learn + "</p>" +
-        "<p>Experience: " + level + "</p>" +
-        "<p>AI matching will be connected to the backend in the next stage.</p>";
+    results.innerHTML = "";
+
+    matches.forEach(mentor => {
+
+        let score = 90;
+
+        if (level === "Beginner" &&
+            mentor.level === "Advanced") {
+            score = 95;
+        }
+
+        if (level === "Intermediate" &&
+            mentor.level === "Intermediate") {
+            score = 98;
+        }
+
+        if (level === "Advanced" &&
+            mentor.level === "Advanced") {
+            score = 98;
+        }
+
+        const card = document.createElement("div");
+
+        card.className = "result-card";
+
+        const name = document.createElement("h3");
+        name.textContent = mentor.name;
+
+        const skillText = document.createElement("p");
+        skillText.textContent =
+            "Skill: " + mentor.skill;
+
+        const levelText = document.createElement("p");
+        levelText.textContent =
+            "Experience Level: " + mentor.level;
+
+        const experience = document.createElement("p");
+        experience.textContent =
+            "Experience: " + mentor.experience;
+
+        const scoreText = document.createElement("p");
+        scoreText.className = "match-score";
+        scoreText.textContent =
+            "Match Score: " + score + "%";
+
+        card.appendChild(name);
+        card.appendChild(skillText);
+        card.appendChild(levelText);
+        card.appendChild(experience);
+        card.appendChild(scoreText);
+
+        results.appendChild(card);
+    });
+
 }
+
 </script>
 
 </body>
 </html>
+
+
