@@ -2,308 +2,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Skill Barter</title>
 
-    <title>Explore Skills - Skill Barter</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+body {
+    background: #f1f5ff;
+    color: #172554;
+}
 
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #172554;
-        }
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        nav {
-            background: white;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.logo {
+    color: #2563eb;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        nav a {
-            text-decoration: none;
-            color: #2563eb;
-            margin: 8px;
-        }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 30px 20px;
-        }
+nav a {
+    text-decoration: none;
+    color: #334155;
+}
 
-        h1 {
-            text-align: center;
-            color: #172554;
-        }
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-        }
+h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
 
-        input {
-            width: 100%;
-            padding: 15px;
-            margin: 25px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 16px;
-        }
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
 
-        .skills {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px #00000010;
-        }
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
 
-        .card h2 {
-            color: #2563eb;
-        }
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
 
-        .card p {
-            color: #475569;
-        }
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
 
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+button:hover {
+    background: #1d4ed8;
+}
 
-        button:hover {
-            background: #1d4ed8;
-        }
+#message {
+    text-align: center;
+    margin-top: 15px;
+    color: green;
+}
 
-        button:disabled {
-            background: #16a34a;
-        }
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
 
-        #message {
-            text-align: center;
-            color: #15803d;
-            font-weight: bold;
-            margin: 20px;
-        }
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
 
-        .requests {
-            margin-top: 40px;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-        }
-    </style>
+    .container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<nav>
-    <h2>Skill Barter</h2>
+<header>
+    <a href="index.html" class="logo">Skill Barter</a>
 
-    <div>
+    <nav>
         <a href="index.html">Home</a>
+        <a href="skills.html">Explore</a>
         <a href="dashboard.html">Dashboard</a>
-        <a href="profile.html">Profile</a>
-    </div>
-</nav>
+        <a href="chat.html">Chat</a>
+    </nav>
+</header>
 
 <div class="container">
 
-    <h1>Explore Skills</h1>
+    <h1>My Profile</h1>
+    <p class="subtitle">Create your skill-sharing profile</p>
 
-    <p class="subtitle">
-        Discover skills and connect with learners.
-    </p>
+    <form id="profileForm">
 
-    <input
-        type="text"
-        id="search"
-        placeholder="Search for a skill..."
-        oninput="searchSkills()"
-    >
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
 
-    <div class="skills" id="skillList">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email">
 
-        <div class="card">
-            <h2>Python Programming</h2>
-            <p>Teacher: Student 1</p>
-            <p>Category: Programming</p>
-            <button onclick="sendRequest('Python Programming', this)">
-                Request Skill
-            </button>
-        </div>
+        <label>About Me</label>
+        <textarea id="about" placeholder="Tell us about yourself"></textarea>
 
-        <div class="card">
-            <h2>Web Development</h2>
-            <p>Teacher: Student 2</p>
-            <p>Category: Technology</p>
-            <button onclick="sendRequest('Web Development', this)">
-                Request Skill
-            </button>
-        </div>
+        <label>Skills I Can Teach</label>
+        <input type="text" id="teach" placeholder="Example: Python, Java">
 
-        <div class="card">
-            <h2>Java Programming</h2>
-            <p>Teacher: Student 3</p>
-            <p>Category: Programming</p>
-            <button onclick="sendRequest('Java Programming', this)">
-                Request Skill
-            </button>
-        </div>
+        <label>Skills I Want to Learn</label>
+        <input type="text" id="learn" placeholder="Example: Web Development">
 
-        <div class="card">
-            <h2>Graphic Designing</h2>
-            <p>Teacher: Student 4</p>
-            <p>Category: Design</p>
-            <button onclick="sendRequest('Graphic Designing', this)">
-                Request Skill
-            </button>
-        </div>
+        <label>Experience</label>
+        <textarea id="experience" placeholder="Describe your experience"></textarea>
 
-        <div class="card">
-            <h2>Data Analytics</h2>
-            <p>Teacher: Student 5</p>
-            <p>Category: Analytics</p>
-            <button onclick="sendRequest('Data Analytics', this)">
-                Request Skill
-            </button>
-        </div>
+        <button type="submit">Save Profile</button>
 
-        <div class="card">
-            <h2>UI/UX Design</h2>
-            <p>Teacher: Student 6</p>
-            <p>Category: Design</p>
-            <button onclick="sendRequest('UI/UX Design', this)">
-                Request Skill
-            </button>
-        </div>
-
-    </div>
+    </form>
 
     <p id="message"></p>
 
-    <div class="requests">
-        <h2>My Skill Requests</h2>
-        <div id="requestList">
-            No requests yet.
-        </div>
-    </div>
-
 </div>
 
+<footer>
+    © 2026 Skill Barter
+</footer>
+
 <script>
+const fields = ["name", "email", "about", "teach", "learn", "experience"];
 
-function searchSkills() {
-    let value = document.getElementById("search")
-        .value.toLowerCase();
+const savedProfile = JSON.parse(
+    localStorage.getItem("skillBarterProfile") || "{}"
+);
 
-    let cards = document.querySelectorAll(".card");
+fields.forEach(function(field) {
+    document.getElementById(field).value = savedProfile[field] || "";
+});
 
-    cards.forEach(card => {
-        card.style.display =
-            card.innerText.toLowerCase().includes(value)
-            ? "block" : "none";
-    });
-}
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-function sendRequest(skill, button) {
+    let profile = {};
 
-    let requests = JSON.parse(
-        localStorage.getItem("skillRequests") || "[]"
-    );
-
-    if (requests.some(request => request.skill === skill)) {
-        document.getElementById("message").innerText =
-            "You have already requested this skill!";
-        return;
-    }
-
-    requests.push({
-        skill: skill,
-        status: "Pending"
+    fields.forEach(function(field) {
+        profile[field] = document.getElementById(field).value.trim();
     });
 
-    localStorage.setItem(
-        "skillRequests",
-        JSON.stringify(requests)
-    );
+    localStorage.setItem("skillBarterProfile", JSON.stringify(profile));
 
-    button.innerText = "Requested";
-    button.disabled = true;
-
-    document.getElementById("message").innerText =
-        "Skill request sent successfully!";
-
-    showRequests();
-}
-
-function showRequests() {
-
-    let requests = JSON.parse(
-        localStorage.getItem("skillRequests") || "[]"
-    );
-
-    let list = document.getElementById("requestList");
-
-    if (requests.length === 0) {
-        list.innerHTML = "No requests yet.";
-        return;
-    }
-
-    list.innerHTML = "";
-
-    requests.forEach(request => {
-        let item = document.createElement("p");
-
-        item.textContent =
-            request.skill + " - " + request.status;
-
-        list.appendChild(item);
-    });
-}
-
-function restoreButtons() {
-
-    let requests = JSON.parse(
-        localStorage.getItem("skillRequests") || "[]"
-    );
-
-    document.querySelectorAll(".card button").forEach(button => {
-
-        let skill = button.parentElement
-            .querySelector("h2").innerText;
-
-        if (requests.some(request => request.skill === skill)) {
-            button.innerText = "Requested";
-            button.disabled = true;
-        }
-    });
-}
-
-restoreButtons();
-showRequests();
-
+    document.getElementById("message").textContent =
+        "Profile saved successfully!";
+});
 </script>
 
 </body>
