@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Barter - Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .chat-box {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px #bbb;
+        }
+        h2 {
+            color: #173b70;
+            text-align: center;
+        }
+        .messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        .message {
+            background: #dceaff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+        .input-area {
+            display: flex;
+            gap: 8px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+        button {
+            background: #173b70;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+        }
+        a {
+            color: #173b70;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-box">
+        <h2>Skill Barter Chat</h2>
+        <p>Conversation with: <b>Demo User</b></p>
+
+        <div class="messages" id="messages">
+            <div class="message">Hello! I can teach Python.</div>
+            <div class="message">Great! I can help you learn UI/UX.</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput"
+                   placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <p><a href="dashboard.html">Back to Dashboard</a></p>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("messageInput");
+            let message = input.value.trim();
+
+            if (message === "") {
+                alert("Please enter a message");
+                return;
+            }
+
+            let newMessage = document.createElement("div");
+            newMessage.className = "message";
+            newMessage.textContent = message;
+
+            document.getElementById("messages")
+                .appendChild(newMessage);
+
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
