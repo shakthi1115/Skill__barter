@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,6 +50,11 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         p {
             text-align: center;
         }
@@ -66,6 +71,7 @@
 </head>
 
 <body>
+
 <div class="container">
     <h2>Create Account</h2>
 
@@ -76,7 +82,7 @@
         <input type="password" id="password" placeholder="Password" minlength="8" required>
         <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
 
-        <button type="submit">Register</button>
+        <button type="submit" id="registerBtn">Register</button>
     </form>
 
     <p id="message"></p>
@@ -86,13 +92,45 @@
     </p>
 </div>
 
-<script>
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyB9hHYa5AJ2kNoGfmF8Okj8v-0LBR2eCe0",
+    authDomain: "skillbarter-eb1ef.firebaseapp.com",
+    projectId: "skillbarter-eb1ef",
+    storageBucket: "skillbarter-eb1ef.firebasestorage.app",
+    messagingSenderId: "1065568783790",
+    appId: "1:1065568783790:web:f7a2d98eec0a6f1c430c3f"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Registration
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
+
     const message = document.getElementById("message");
+    const button = document.getElementById("registerBtn");
 
     if (password !== confirmPassword) {
         message.style.color = "red";
@@ -100,10 +138,46 @@ document.getElementById("registerForm").addEventListener("submit", function(even
         return;
     }
 
-    message.style.color = "green";
-    message.textContent = "Form validation successful!";
+    button.disabled = true;
+    button.textContent = "Creating Account...";
+
+    try {
+        const userCredential = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        await updateProfile(userCredential.user, {
+            displayName: name + " (@" + username + ")"
+        });
+
+        message.style.color = "green";
+        message.textContent = "Account created successfully!";
+
+        document.getElementById("registerForm").reset();
+
+    } catch (error) {
+
+        message.style.color = "red";
+
+        if (error.code === "auth/email-already-in-use") {
+            message.textContent = "This email is already registered!";
+        } else if (error.code === "auth/weak-password") {
+            message.textContent = "Please choose a stronger password!";
+        } else if (error.code === "auth/invalid-email") {
+            message.textContent = "Please enter a valid email!";
+        } else {
+            message.textContent = error.message;
+        }
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Register";
+    }
+
 });
+
 </script>
 
 </body>
 </html>
+```
